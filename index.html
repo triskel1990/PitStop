@@ -232,8 +232,8 @@ function homeA() { const g = games[gi]; if (g) g.configured ? play(g) : openSett
 async function play(g, vals) {
   try { await api("/api/launch", { id: g.id, values: vals }); }
   catch (e) { return toast("Erreur : " + e.message, 6000); }
-  musicPause();
-  ambiance(g); $("l-art").innerHTML = art(g); $("l-name").textContent = g.name;
+  ambiance(g); musicPause(); // in this order: ambiance() alone would start the music again under the game
+  $("l-art").innerHTML = art(g); $("l-name").textContent = g.name;
   show("loading"); watchSession();
 }
 
@@ -400,12 +400,14 @@ function ambiance(g) {
   clearTimeout(switchTimer); // scrolling fast through tiles does not start every track
   switchTimer = setTimeout(() => playTrack(g.music ? g.id : "default"), SWITCH_DELAY_MS);
 }
+// a timer, not requestAnimationFrame: that one stops while PitStop is hidden behind a game, and the old track never stopped
 function fade(a, to, done) {
+  clearInterval(a.fadeTimer); // the newest fade of a track wins: a fade-out cancelled by a fade-in no longer pauses it
   const from = a.volume, t0 = performance.now();
-  (function step(t) {
-    const k = Math.min(1, (t - t0) / FADE_MS); a.volume = from + (to - from) * k;
-    k < 1 ? requestAnimationFrame(step) : done && done();
-  })(t0);
+  a.fadeTimer = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / FADE_MS); a.volume = from + (to - from) * k;
+    if (k >= 1) { clearInterval(a.fadeTimer); done && done(); }
+  }, 30);
 }
 function playTrack(id) {
   if (trackId === id && !paused) return;
@@ -415,7 +417,8 @@ function playTrack(id) {
     synthStop(); track = null; trackId = id;
     if (id !== "default") { track = new Audio("/music/" + id); track.loop = true; track.volume = 0; }
   }
-  if (track) { track.play().then(() => fade(track, VOLUME)).catch(() => {}); } else synthStart();
+  const a = track;
+  if (a) { a.play().then(() => { if (a === track && !paused) fade(a, VOLUME); }).catch(() => {}); } else synthStart();
 }
 function musicPause() {
   paused = true; clearTimeout(switchTimer); synthStop();
@@ -445,7 +448,8 @@ function synthStop() {
 addEventListener("blur", musicPause);   // a game took the screen
 addEventListener("focus", () => { if (!["loading", "playing"].includes(session.state)) musicResume(); });
 addEventListener("pointerdown", () => { // browsers that block autoplay start the music on the first click
-  if (!paused && track && track.paused) track.play().then(() => fade(track, VOLUME)).catch(() => {});
+  const a = track;
+  if (!paused && a && a.paused) a.play().then(() => { if (a === track && !paused) fade(a, VOLUME); }).catch(() => {});
 });
 
 function tick() { const s = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); document.querySelectorAll(".clock").forEach(c => c.textContent = s); }
