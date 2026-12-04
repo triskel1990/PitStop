@@ -1,0 +1,22 @@
+# Built program and Python leftovers
+*.exe
+__pycache__/
+build/
+dist/
+*.spec
+
+# Your own data, made by PitStop next to the exe
+state.json
+covers/
+
+# Game music and images: they belong to their publishers, keep them out of the repository
+*.wav
+*.mp3
+*.ogg
+*.jpg
+*.jpeg
+*.webp
+*.png
+
+# Obsolete launcher
+PitStop.cmd
