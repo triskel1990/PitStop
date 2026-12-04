@@ -109,6 +109,8 @@
   .toast { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); padding: 16px 28px; border-radius: 14px;
            background: #000d; border: 1px solid #fff2; font-size: 20px; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .toast.on { opacity: 1; }
+  .sign { position: fixed; left: 56px; bottom: 32px; z-index: 2; font-size: 15px; color: var(--muted); pointer-events: none; }
+  .sign b { color: var(--text); letter-spacing: .5px; }
 </style>
 </head>
 <body>
@@ -167,6 +169,7 @@
   <div class="hints" id="l-hints"></div>
 </section>
 
+<div class="sign">Créé par <b>The king 3</b> · © 2026</div>
 <div class="toast" id="toast"></div>
 
 <script>

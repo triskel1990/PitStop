@@ -1,0 +1,15 @@
+# Signature shown in PitStop.exe's Windows properties (PyInstaller --version-file).
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers=(1, 0, 1, 0), prodvers=(1, 0, 1, 0)),
+  kids=[
+    StringFileInfo([StringTable('040C04B0', [
+      StringStruct('CompanyName', 'The king 3'),
+      StringStruct('FileDescription', 'PitStop — bibliothèque de jeux, par The king 3'),
+      StringStruct('FileVersion', '1.0.1'),
+      StringStruct('LegalCopyright', '© 2026 The king 3'),
+      StringStruct('OriginalFilename', 'PitStop.exe'),
+      StringStruct('ProductName', 'PitStop'),
+      StringStruct('ProductVersion', '1.0.1')])]),
+    VarFileInfo([VarStruct('Translation', [0x040C, 1200])])
+  ]
+)

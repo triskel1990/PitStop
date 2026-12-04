@@ -1,5 +1,7 @@
 # PitStop
 
+**Créé par The king 3** · © 2026
+
 Une bibliothèque Windows pour lancer vos ports PC (« recomp ») de jeux Switch 2, avec **un seul écran de réglages
 pour tous les jeux**, utilisable à la manette, au clavier ou à la souris. Interface en français, inspirée de
 Mario Kart World.
@@ -194,5 +196,5 @@ Construire l'exe (il se trouve ensuite dans `dist\`) :
 ```
 pip install pywebview pyinstaller
 python test_pitstop.py
-pyinstaller --onefile --noconsole --name PitStop --icon pitstop.ico --add-data "index.html;." --add-data "games.json;." --add-data "pitstop.ico;." pitstop.py
+pyinstaller --onefile --noconsole --name PitStop --icon pitstop.ico --version-file version.txt --add-data "index.html;." --add-data "games.json;." --add-data "pitstop.ico;." pitstop.py
 ```
